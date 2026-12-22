@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
-class DatabaseSeeder extends Seeder
+class RolesSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $all = ['sales', 'inventory', 'purchases', 'customers', 'banking', 'reports', 'settings'];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($all as $name) {
+            Permission::findOrCreate($name);
+        }
+
+        Role::findOrCreate('owner')->syncPermissions($all);
+        Role::findOrCreate('pharmacist')->syncPermissions(['sales', 'inventory', 'purchases', 'customers']);
+        Role::findOrCreate('cashier')->syncPermissions(['sales', 'customers', 'banking']);
     }
 }

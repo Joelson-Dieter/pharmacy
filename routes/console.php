@@ -6,8 +6,31 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
-Artisan::command('client:create {id} {name}', function (string $id, string $name) {
+Artisan::command('client:owner {id} {email}', function (string $id, string $email) {
+    $tenant = \App\Models\Tenant::findOrFail($id);
+    $password = $this->secret('Owner password (8+ characters)');
+
+    if (strlen((string) $password) < 8) {
+        $this->error('Password is too short.');
+        return 1;
+    }
+
+    $tenant->run(function () use ($email, $password) {
+        (new \Database\Seeders\RolesSeeder)->run();
+
+        \App\Models\User::updateOrCreate(
+            ['email' => strtolower($email)],
+            ['name' => 'Owner', 'password' => $password],
+        )->syncRoles('owner');
+    });
+
+    $this->info('Owner account saved.');
+});
+
+Artisan::command('client:create {id} {name} {email}', function (string $id, string $name, string $email) {
     $tenant = \App\Models\Tenant::create(['id' => $id, 'name' => $name]);
     $tenant->domains()->create(['domain' => "$id.localhost"]);
+    $this->call('client:owner', ['id' => $id, 'email' => $email]);
     $this->info("Created http://$id.localhost:8000");
 });
+
