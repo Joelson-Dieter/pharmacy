@@ -47,7 +47,7 @@ class Banking extends Component
             'reference' => 'nullable|max:100',
             'note' => 'nullable|max:255',
         ]);
-        DB::transaction(function () use ($data) {
+        \App\Services\PeriodLock::check($this->deposited_on, 'deposited_on'); DB::transaction(function () use ($data) {
             $pharmacy = (bool) DB::table('money_sources')->where('id', $this->source_id)->value('is_pharmacy');
             $drawer = $pharmacy && $this->from_drawer;
             if ($drawer) {
@@ -70,7 +70,7 @@ class Banking extends Component
     public function reverse($id)
     {
         abort_unless(auth()->user()->can('settings'), 403);
-        $this->validate(['reason' => 'required|max:255']);
+        $this->validate(['reason' => 'required|max:255']); \App\Services\PeriodLock::check(DB::table('deposits')->where('id', $id)->value('deposited_on'), 'reason');
         DB::table('deposits')->where('id', $id)->whereNull('reversed_at')->update(['reversed_at' => now(), 'reverse_reason' => $this->reason]);
         $this->reset('reason');
     }
@@ -147,5 +147,6 @@ class Banking extends Component
         ]);
     }
 }
+
 
 

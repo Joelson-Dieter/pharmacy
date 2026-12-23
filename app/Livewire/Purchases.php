@@ -71,7 +71,7 @@ class Purchases extends Component
             'lines.*.pack_cost' => 'required|numeric|min:0|max:99999999',
         ]);
 
-        DB::transaction(function () use ($data) {
+        \App\Services\PeriodLock::check($data['received_on'], 'received_on'); DB::transaction(function () use ($data) {
             $purchase = Purchase::create([
                 'supplier_id' => $data['supplier_id'],
                 'invoice_no' => $data['invoice_no'] ?: null,
@@ -125,6 +125,7 @@ class Purchases extends Component
         ]);
     }
 }
+
 
 
 

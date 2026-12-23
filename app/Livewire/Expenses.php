@@ -38,7 +38,7 @@ class Expenses extends Component
             'date' => 'required|date'.($recurring ? '|after_or_equal:'.now()->subYear()->toDateString() : ''),
             'frequency' => 'required|in:weekly,monthly,quarterly,yearly',
         ]);
-        $base = ['category' => $this->category, 'payee' => $this->payee, 'amount' => $this->amount];
+        \App\Services\PeriodLock::check($this->date, 'date'); $base = ['category' => $this->category, 'payee' => $this->payee, 'amount' => $this->amount];
 
         if ($recurring) {
             DB::table('recurring_expenses')->insert($base + ['frequency' => $this->frequency, 'starts_on' => $this->date]);
@@ -64,7 +64,7 @@ class Expenses extends Component
 
     public function void($id)
     {
-        DB::table('expenses')->where('id', $id)->where('paid', 0)->update(['voided_at' => now()]);
+        \App\Services\PeriodLock::check(DB::table('expenses')->where('id', $id)->value('incurred_on'), 'category'); DB::table('expenses')->where('id', $id)->where('paid', 0)->update(['voided_at' => now()]);
     }
 
     public function pay()
@@ -79,7 +79,7 @@ class Expenses extends Component
         DB::transaction(function () {
             $e = DB::table('expenses')->whereNull('voided_at')->lockForUpdate()->find($this->payId);
             if (! $e || $this->pay_amount > round($e->amount - $e->paid, 2)) $this->fail('pay_amount', 'More than the balance.');
-            $date = $this->paid_on;
+            $date = $this->paid_on; \App\Services\PeriodLock::check($date, 'paid_on');
 
             if ($this->method === 'cash' && $this->from_drawer) {
                 $s = DB::table('shifts')->whereNull('closed_at')->lockForUpdate()->first() ?? $this->fail('from_drawer', 'Open a shift first.');
@@ -115,3 +115,4 @@ class Expenses extends Component
         ]);
     }
 }
+

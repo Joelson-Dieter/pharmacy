@@ -36,7 +36,7 @@ class Accounting extends Component
             if (($d > 0) === ($c > 0)) throw ValidationException::withMessages(['entry' => 'Each line needs a debit or a credit, not both.']);
             $debit += $d; $credit += $c;
         }
-        if ($debit !== $credit) throw ValidationException::withMessages(['entry' => 'Debits and credits must be equal.']);
+        \App\Services\PeriodLock::check($this->date, 'date'); if ($debit !== $credit) throw ValidationException::withMessages(['entry' => 'Debits and credits must be equal.']);
         DB::transaction(function () {
             $id = DB::table('journals')->insertGetId(['dated_on' => $this->date, 'memo' => $this->memo, 'user_id' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
             foreach ($this->entry as $l) DB::table('journal_lines')->insert(['journal_id' => $id, 'account_code' => $l['code'], 'debit' => (float) $l['debit'], 'credit' => (float) $l['credit']]);
@@ -68,3 +68,4 @@ class Accounting extends Component
         ]);
     }
 }
+
