@@ -214,7 +214,7 @@ return [
          * file. Using 'default' here means to use the `default` set in cache.php.
          */
 
-        'store' => 'default',
+        'store' => 'array',
 
         /*
          * Columns of the permissions and roles tables that are left out of the
@@ -227,3 +227,4 @@ return [
         // 'column_names_except' => ['created_at', 'updated_at', 'deleted_at'],
     ],
 ];
+

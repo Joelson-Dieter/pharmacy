@@ -1,5 +1,11 @@
 <div class="space-y-4">
     @include('partials.welcome')
+    <div class="flex flex-wrap gap-2">
+        @foreach (\App\Livewire\Dashboard::PERIODS as $key => $name)
+            <button type="button" wire:click="$set('period', '{{ $key }}')" class="rounded-lg border border-brand px-4 py-1 {{ $period === $key ? 'bg-brand text-white' : 'bg-white text-brand' }}">{{ $name }}</button>
+        @endforeach
+    </div>
+
     <div class="grid gap-3 md:grid-cols-4">
         @foreach ($cards as $label => $value)
             <div class="rounded-xl border-l-4 border-brand bg-white p-4 shadow-sm">
@@ -19,4 +25,5 @@
         </div>
     </div>
 </div>
+
 

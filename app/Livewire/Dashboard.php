@@ -10,21 +10,34 @@ use Livewire\Component;
 #[Layout('components.layouts.app')]
 class Dashboard extends Component
 {
+    const PERIODS = ['today' => 'Today', 'week' => 'This week', 'month' => 'This month', 'year' => 'This year'];
+
+    public $period = 'today';
+
     public function render()
     {
-        $today = Batch::today(); Figures::generateRecurring();
-        $owner = auth()->user()->can('reports');
-        $range = Figures::range($today, $today);
+        Figures::generateRecurring();
+        $now = now('Africa/Nairobi');
+        $today = Batch::today();
+        $from = match ($this->period) {
+            'week' => $now->startOfWeek()->toDateString(),
+            'month' => $now->startOfMonth()->toDateString(),
+            'year' => $now->startOfYear()->toDateString(),
+            default => $today,
+        };
+        $label = strtolower(self::PERIODS[$this->period] ?? 'Today');
 
-        if ($owner) {
-            $t = Figures::summary($today, $today);
+        if (auth()->user()->can('reports')) {
+            $t = Figures::summary($from, $today);
             $cards = [
-                'Sales today' => $t['Sales'], 'Gross profit today' => $t['Gross profit'],
-                'Net profit / loss this month' => Figures::summary(now('Africa/Nairobi')->startOfMonth()->toDateString(), $today)['Net profit (estimate)'], 'Customers owe' => DB::table('sales')->sum(DB::raw('credit - credit_paid')),
-                'We owe suppliers' => DB::table('purchases')->whereRaw('total - paid - returned > 0')->sum(DB::raw('total - paid - returned')),
+                "Sales $label" => $t['Sales'],
+                "Gross profit $label" => $t['Gross profit'],
+                "Net profit / loss $label" => $t['Net profit (estimate)'],
+                'Customers owe (now)' => DB::table('sales')->sum(DB::raw('credit - credit_paid')),
+                'We owe suppliers (now)' => DB::table('purchases')->whereRaw('total - paid - returned > 0')->sum(DB::raw('total - paid - returned')),
             ];
         } else {
-            $cards = ['My sales today' => Sale::where('user_id', auth()->id())->whereBetween('created_at', $range)->sum('total')];
+            $cards = ["My sales $label" => Sale::where('user_id', auth()->id())->whereBetween('created_at', Figures::range($from, $today))->sum('total')];
         }
 
         $low = Product::withSum(['batches as usable' => fn ($q) => $q->usable()], 'remaining')->orderBy('name')->get()
@@ -35,5 +48,3 @@ class Dashboard extends Component
         return view('livewire.dashboard', compact('cards', 'low', 'expiring'));
     }
 }
-
-
