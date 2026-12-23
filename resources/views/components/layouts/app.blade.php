@@ -9,15 +9,18 @@
 </head>
 <body class="bg-slate-100 text-slate-800">
 @php
+    // label, icon, permission, route name
     $menu = [
-        ['Dashboard', 'home', null],
-        ['Sales', 'shopping-cart', 'sales'],
-        ['Inventory', 'archive-box', 'inventory'],
-        ['Purchases', 'truck', 'purchases'],
-        ['Customers', 'users', 'customers'],
-        ['Cash & Banking', 'banknotes', 'banking'],
-        ['Reports', 'chart-bar', 'reports'],
-        ['Settings', 'cog-6-tooth', 'settings'],
+        ['Dashboard', 'home', null, 'dashboard'],
+        ['Sales', 'shopping-cart', 'sales', null],
+        ['Inventory', 'archive-box', 'inventory', 'inventory'],
+        ['Products', 'tag', 'inventory', 'products'],
+        ['Purchases', 'truck', 'purchases', 'purchases'],
+        ['Suppliers', 'building-storefront', 'purchases', 'suppliers'],
+        ['Customers', 'users', 'customers', null],
+        ['Cash & Banking', 'banknotes', 'banking', null],
+        ['Reports', 'chart-bar', 'reports', null],
+        ['Settings', 'cog-6-tooth', 'settings', null],
     ];
 @endphp
 <div class="flex h-screen" x-data="{ open: $persist(true), mobile: false }">
@@ -29,15 +32,16 @@
             <span class="truncate" x-show="open || mobile">{{ tenant('name') }}</span>
             <span x-show="!open && !mobile">{{ substr(tenant('name'), 0, 1) }}</span>
         </div>
-        <nav class="flex-1 space-y-1 overflow-y-auto px-3">
-            @foreach ($menu as [$label, $icon, $permission])
-                @continue($permission && ! auth()->user()->can($permission))
 
-                <a href="#" title="{{ $label }}"
-                   class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 {{ $loop->first ? 'bg-white/15' : '' }}">
-                    <x-dynamic-component :component="'heroicon-o-'.$icon" class="h-6 w-6 shrink-0" />
-                    <span x-show="open || mobile">{{ $label }}</span>
-                </a>
+        <nav class="flex-1 space-y-1 overflow-y-auto px-3">
+            @foreach ($menu as [$label, $icon, $permission, $route])
+                @if (! $permission || auth()->user()->can($permission))
+                    <a href="{{ $route ? route($route) : '#' }}" title="{{ $label }}"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 {{ $route && request()->routeIs($route) ? 'bg-white/15' : '' }}">
+                        <x-dynamic-component :component="'heroicon-o-'.$icon" class="h-6 w-6 shrink-0" />
+                        <span x-show="open || mobile">{{ $label }}</span>
+                    </a>
+                @endif
             @endforeach
         </nav>
     </aside>
@@ -50,7 +54,7 @@
             </button>
 
             <input type="search" placeholder="Search medicines, customers..."
-                   class="w-full min-w-0 max-w-md rounded-lg border border-slate-300 px-4 py-2 focus:outline-2 focus:outline-brand">
+                   class="w-full min-w-0 max-w-md rounded-lg border border-slate-300 px-4 py-2">
 
             <div class="ml-auto flex items-center gap-4">
                 <span class="hidden whitespace-nowrap text-sm lg:block">{{ now('Africa/Nairobi')->format('D, d M Y') }}</span>
@@ -75,3 +79,5 @@
 @livewireScripts
 </body>
 </html>
+
+

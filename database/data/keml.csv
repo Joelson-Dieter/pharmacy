@@ -1,0 +1,9 @@
+category,generic_name,dosage_form,strength,rx
+Analgesics,Paracetamol,Tablet,500 mg,no
+Analgesics,Ibuprofen,Tablet,400 mg,no
+Anti-infectives,Amoxicillin,Dispersible tablet,250 mg,yes
+Antimalarials,Artemether + Lumefantrine,Tablet,20 mg + 120 mg,yes
+Antidiabetics,Metformin,Tablet,500 mg,yes
+Cardiovascular,Amlodipine,Tablet,5 mg,yes
+Respiratory,Salbutamol,Inhaler,100 mcg/dose,yes
+Gastrointestinal,Oral rehydration salts,Powder,,no

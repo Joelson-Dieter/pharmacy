@@ -30,6 +30,7 @@ Artisan::command('client:owner {id} {email}', function (string $id, string $emai
 Artisan::command('client:create {id} {name} {email}', function (string $id, string $name, string $email) {
     $tenant = \App\Models\Tenant::create(['id' => $id, 'name' => $name]);
     $tenant->domains()->create(['domain' => "$id.localhost"]);
+    $tenant->run(fn () => (new \Database\Seeders\CatalogueSeeder)->run());
     $this->call('client:owner', ['id' => $id, 'email' => $email]);
     $this->info("Created http://$id.localhost:8000");
 });

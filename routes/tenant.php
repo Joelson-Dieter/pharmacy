@@ -20,12 +20,12 @@ Route::middleware([
 
     Route::middleware('auth')->group(function () {
         Route::view('/', 'dashboard')->name('dashboard');
+        Route::get('/inventory', \App\Livewire\Medicines::class)->middleware('can:inventory')->name('inventory');
+        Route::get('/products', \App\Livewire\Products::class)->middleware('can:inventory')->name('products');
+        Route::get('/purchases', \App\Livewire\Purchases::class)->middleware('can:purchases')->name('purchases');
+        Route::get('/suppliers', \App\Livewire\Suppliers::class)->middleware('can:purchases')->name('suppliers');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
-    Route::get('/whoami', fn () => [
-    'logged_in' => auth()->check(),
-    'email' => auth()->user()?->email,
-    'session_keys' => array_keys(session()->all()),
-]);
 
 });
+

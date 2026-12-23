@@ -219,6 +219,7 @@ return [
         /*
          * Columns of the permissions and roles tables that are left out of the
          * cache, to keep it small. Models loaded from the cache will not have
+         * 'store' => 'array',
          * these attributes. Never exclude the primary key, `name`, `guard_name`
          * or the team foreign key.
          */

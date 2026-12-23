@@ -103,6 +103,14 @@ class TenancyServiceProvider extends ServiceProvider
         $this->mapRoutes();
 
         $this->makeTenancyMiddlewareHighestPriority();
+        \Livewire\Livewire::setUpdateRoute(function ($handle, $path) {
+    return \Illuminate\Support\Facades\Route::post($path, $handle)->middleware([
+        'web',
+        \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
+        \Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains::class,
+        \Stancl\Tenancy\Middleware\ScopeSessions::class,
+    ]);
+});
     }
 
     protected function bootEvents()
