@@ -9,7 +9,7 @@
 <body class="flex min-h-screen items-center justify-center bg-brand p-4">
     <form method="POST" action="/login" class="w-full max-w-sm space-y-4 rounded-xl bg-white p-8 text-slate-800 shadow-lg">
         @csrf
-        <h1 class="text-2xl font-bold text-brand">{{ tenant('name') }}</h1>
+        @if ($logo = \App\Models\PharmacyDetail::value('logo')) <img src="{{ $logo }}" alt="" class="mx-auto h-20 object-contain"> @endif <h1 class="text-2xl font-bold text-brand">{{ tenant('name') }}</h1>
 
         @foreach ($errors->all() as $error)
             <p class="text-sm text-red-600">{{ $error }}</p>

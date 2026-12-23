@@ -19,7 +19,7 @@ class Products extends Component
     public $medicine_id = '', $name = '', $barcode = '', $unit = 'Tablet';
     public $pack_size = 1, $pack_cost = '', $selling_price = '', $reorder_level = 0;
 
-    public function boot()
+    public function mount() { $this->search = (string) request('q', ''); } public function boot()
     {
         abort_unless(auth()->user()?->can('inventory'), 403);
     }
@@ -82,4 +82,5 @@ class Products extends Component
         ]);
     }
 }
+
 

@@ -19,17 +19,17 @@ class Purchases extends Component
 
     public $showForm = false, $message = '';
     public $supplier_id = '', $invoice_no = '', $received_on = '';
-    public $lines = [];
+    public $lines = [], $order_id = null;
 
     public function boot()
     {
         abort_unless(auth()->user()?->can('purchases'), 403);
     }
 
-    public function create()
+    public function mount() { if ($o = \App\Models\PurchaseOrder::with('items')->where('status', 'ordered')->find(request('order'))) { $this->create(); $this->order_id = $o->id; $this->supplier_id = $o->supplier_id; $this->lines = $o->items->map(fn ($i) => ['product_id' => $i->product_id, 'batch_no' => '', 'made_on' => '', 'expires_on' => '', 'packs' => $i->packs, 'loose' => 0, 'pack_cost' => $i->pack_cost])->all(); } } public function create()
     {
         $this->cancel();
-        $this->message = '';
+        $this->message = ''; $this->order_id = null;
         $this->received_on = now('Africa/Nairobi')->toDateString();
         $this->addLine();
         $this->showForm = true;
@@ -107,7 +107,7 @@ class Purchases extends Component
         });
 
         $this->cancel();
-        $this->message = 'Stock received.';
+        \App\Models\PurchaseOrder::where('id', $this->order_id)->update(['status' => 'received']); $this->message = 'Stock received.';
     }
 
     public function cancel()
@@ -125,3 +125,7 @@ class Purchases extends Component
         ]);
     }
 }
+
+
+
+

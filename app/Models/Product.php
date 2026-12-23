@@ -12,4 +12,9 @@ class Product extends Model
     {
         return $this->belongsTo(Medicine::class);
     }
+
+    public function batches()
+    {
+        return $this->hasMany(Batch::class);
+    }
 }

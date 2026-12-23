@@ -19,7 +19,7 @@ class Medicines extends Component
     public $category_id = '', $generic_name = '', $dosage_form = '', $strength = '';
     public $prescription_only = false;
 
-    public function boot()
+    public function mount() { $this->search = (string) request('q', ''); } public function boot()
     {
         abort_unless(auth()->user()?->can('inventory'), 403);
     }
@@ -81,3 +81,4 @@ class Medicines extends Component
         ]);
     }
 }
+
