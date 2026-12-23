@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\{InitializeTenancyByDomain, PreventAccessFromCentralDomains, ScopeSessions};
 
-Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCentralDomains::class, ScopeSessions::class])->group(function () {
+Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCentralDomains::class, ScopeSessions::class, \App\Http\Middleware\CheckSubscription::class])->group(function () {
     $auth = \App\Http\Controllers\AuthController::class;
     $signedIn = class_exists(\App\Http\Middleware\EnsureActive::class) ? ['auth', \App\Http\Middleware\EnsureActive::class] : ['auth'];
 
@@ -64,3 +64,4 @@ Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCen
         });
     });
 });
+

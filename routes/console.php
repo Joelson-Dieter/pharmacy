@@ -35,3 +35,10 @@ Artisan::command('client:create {id} {name} {email}', function (string $id, stri
     $this->info("Created http://$id.localhost:8000");
 });
 
+
+Artisan::command('admin:create {email}', function (string $email) {
+    $password = (string) $this->secret('Admin password (12+ characters)');
+    if (strlen($password) < 12) { $this->error('Too short.'); return 1; }
+    \App\Models\Admin::updateOrCreate(['email' => strtolower($email)], ['password' => $password]);
+    $this->info('Admin saved.');
+});

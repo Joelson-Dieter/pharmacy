@@ -16,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
 
         Livewire::setUpdateRoute(fn ($handle, $path) => Route::post($path, $handle)->middleware([
             'web', InitializeTenancyByDomain::class, PreventAccessFromCentralDomains::class, ScopeSessions::class,
-            'auth', \App\Http\Middleware\EnsureActive::class,
+            'auth', \App\Http\Middleware\EnsureActive::class, \App\Http\Middleware\CheckSubscription::class,
         ]));
     }
 }
+

@@ -11,7 +11,7 @@ return [
 
     'central_domains' => [
         '127.0.0.1',
-        'localhost',
+        'localhost', env('ADMIN_DOMAIN', 'admin.localhost'),
     ],
 
     'bootstrappers' => [
