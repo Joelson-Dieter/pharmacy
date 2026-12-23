@@ -14,6 +14,12 @@
         <input name="id" value="{{ old('id') }}" placeholder="Web address: lowercase, no spaces" required>
         <input type="email" name="email" value="{{ old('email') }}" placeholder="Owner email" required>
         <input type="password" name="password" placeholder="Temporary password (10+)" autocomplete="new-password" required>
+        @if (config('saas.manual_db'))
+            <input name="domain" value="{{ old('domain') }}" placeholder="Client domain, e.g. drugnet.co.ke" required>
+            <input name="db_name" value="{{ old('db_name') }}" placeholder="Database name" required>
+            <input name="db_user" value="{{ old('db_user') }}" placeholder="Database user" required>
+            <input type="password" name="db_password" placeholder="Database password" autocomplete="new-password">
+        @endif
         <button class="rounded-lg bg-brand py-2 text-white md:col-span-2" onclick="setTimeout(() => this.disabled = true)">Create pharmacy</button>
     </form>
     <div class="rounded-xl bg-white p-4">
@@ -26,3 +32,4 @@
         @endforeach
     </div>
 @endsection
+

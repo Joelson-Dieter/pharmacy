@@ -31,12 +31,13 @@ class AdminController extends Controller
     {
         $data = $r->validate(['id' => ['required', 'regex:/^[a-z][a-z0-9]{2,29}$/', 'not_in:admin,www,localhost', 'unique:tenants,id'],
             'name' => 'required|max:100', 'email' => 'required|email', 'password' => 'required|min:10']);
-        if (DB::select('select 1 from information_schema.schemata where schema_name = ?', [config('tenancy.database.prefix').$data['id']])) {
+        $extra = $this->manualDatabase($r);
+        if (! config('saas.manual_db') && DB::select('select 1 from information_schema.schemata where schema_name = ?', [config('tenancy.database.prefix').$data['id']])) {
             return back()->withErrors(['id' => 'A database with this name already exists. Choose another address.'])->withInput();
         }
         set_time_limit(300);
         try {
-            Tenant::create(['id' => $data['id'], 'name' => $data['name'], 'status' => 'incomplete', 'email' => $data['email']]);
+            Tenant::create(['id' => $data['id'], 'name' => $data['name'], 'status' => 'incomplete', 'email' => $data['email']] + $extra);
             $this->setup(Tenant::findOrFail($data['id']), $data['email'], $data['password']);
         } catch (\Throwable $e) {
             report($e);
@@ -45,9 +46,35 @@ class AdminController extends Controller
         return redirect('/admin/clients/'.$data['id'])->with('message', 'Pharmacy created.');
     }
 
+    private function manualDatabase(Request $r)
+    {
+        if (! config('saas.manual_db')) return [];
+        $r->merge(['domain' => strtolower(trim((string) $r->domain))]);
+        $d = $r->validate(['domain' => ['required', 'regex:/^[a-z0-9-]+(\.[a-z0-9-]+)+$/', 'unique:domains,domain', \Illuminate\Validation\Rule::notIn(config('tenancy.central_domains'))],
+            'db_name' => 'required|max:64', 'db_user' => 'required|max:80', 'db_password' => 'nullable|max:100']);
+        $fail = fn ($m) => throw \Illuminate\Validation\ValidationException::withMessages(['db_name' => $m]);
+
+        $used = Tenant::all()->contains(fn ($t) => strcasecmp($t->database()->getName(), $d['db_name']) === 0);
+        if ($used || strcasecmp($d['db_name'], DB::connection()->getDatabaseName()) === 0) $fail('That database is already in use.');
+
+        config(['database.connections.probe' => array_merge(config('database.connections.mysql'),
+            ['database' => $d['db_name'], 'username' => $d['db_user'], 'password' => (string) $d['db_password']])]);
+        try {
+            $tables = DB::connection('probe')->select('show tables');
+        } catch (\Throwable $e) {
+            $fail('Cannot connect. Check the database name, user and password.');
+        } finally {
+            DB::purge('probe');
+        }
+        if ($tables) $fail('The database must be empty.');
+
+        return ['custom_domain' => $d['domain'], 'tenancy_create_database' => false, 'tenancy_db_name' => $d['db_name'],
+            'tenancy_db_username' => $d['db_user'], 'tenancy_db_password' => (string) $d['db_password']];
+    }
+
     private function setup(Tenant $tenant, $email, $password)
     {
-        $tenant->domains()->firstOrCreate(['domain' => $tenant->id.'.'.config('saas.base_domain')]);
+        if (! $tenant->domains()->exists()) $tenant->domains()->create(['domain' => $tenant->custom_domain ?: $tenant->id.'.'.config('saas.base_domain')]);
         Artisan::call('tenants:migrate', ['--tenants' => [$tenant->id]]);
         try {
             $tenant->run(function () use ($email, $password) {
@@ -126,3 +153,4 @@ class AdminController extends Controller
         return $found ? back()->with('message', 'Owner password reset.') : back()->withErrors(['email' => 'No owner with that email.']);
     }
 }
+
