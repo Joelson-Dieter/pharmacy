@@ -17,7 +17,7 @@
         ['Purchases','truck','purchases','purchases'], ['Purchase orders','document-text','purchases','orders'], ['Supplier invoices','receipt-percent','purchases','invoices'],
         ['Suppliers','building-storefront','purchases','suppliers'], ['Customers','users','customers','customers'], ['Cash & Banking','banknotes','banking','banking'],
         ['Expenses','credit-card','reports','expenses'], ['VAT','calculator','reports','vat'], ['Reports','chart-bar','reports','reports'],
-        ['Audit log','shield-check','settings','audit'], ['Settings','cog-6-tooth','settings','settings'],
+        ['Accounting','book-open','reports','accounting'], ['Audit log','shield-check','settings','audit'], ['Settings','cog-6-tooth','settings','settings'],
     ], fn ($m) => \Illuminate\Support\Facades\Route::has($m[3]));
 @endphp
 <div class="flex h-screen" x-data="{ open: $persist(true), mobile: false }">
@@ -72,6 +72,7 @@
 @livewireScripts
 </body>
 </html>
+
 
 
 

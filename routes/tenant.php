@@ -29,7 +29,7 @@ Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCen
             ['purchases', 'Purchases', 'purchases'], ['orders', 'PurchaseOrders', 'purchases'], ['invoices', 'SupplierInvoices', 'purchases'],
             ['suppliers', 'Suppliers', 'purchases'], ['customers', 'Customers', 'customers'], ['banking', 'Banking', 'banking'],
             ['expenses', 'Expenses', 'reports'], ['vat', 'Vat', 'reports'], ['reports', 'Reports', 'reports'],
-            ['audit', 'AuditTrail', 'settings'], ['settings', 'Settings', 'settings'], ['account', 'Account', null],
+            ['accounting', 'Accounting', 'reports'], ['audit', 'AuditTrail', 'settings'], ['settings', 'Settings', 'settings'], ['account', 'Account', null],
         ] as [$name, $component, $can]) {
             $class = "App\\Livewire\\$component";
             if (! class_exists($class)) continue;
@@ -64,4 +64,5 @@ Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCen
         });
     });
 });
+
 
