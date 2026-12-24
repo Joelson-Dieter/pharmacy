@@ -6,3 +6,7 @@
     </div>
     @if ($stk_message) <p class="text-sm font-semibold">{{ $stk_message }}</p> @endif
 </div>
+
+@if ($stk_id && ! $mpesa_code && \Illuminate\Support\Facades\DB::table('mpesa_requests')->where('id', $stk_id)->where('status', '!=', 'failed')->where('created_at', '>', now()->subMinutes(2))->exists())
+    <p wire:poll.3s="autoCheck" class="text-sm text-slate-500">Waiting for M-Pesa confirmation...</p>
+@endif

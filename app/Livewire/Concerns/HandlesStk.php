@@ -9,6 +9,16 @@ trait HandlesStk
 {
     public $phone = '', $stk_id = null, $stk_message = '';
 
+    public $polls = 0;
+
+    public function autoCheck()
+    {
+        $row = DB::table('mpesa_requests')->find($this->stk_id);
+        if (! $row) return;
+        // read what Safaricom sent back; ask Safaricom directly only now and then
+        if ($row->receipt || $row->status === 'failed' || ++$this->polls % 5 === 0) $this->checkPrompt();
+    }
+
     public function sendPrompt()
     {
         $phone = preg_replace('/^(\+?254|0)/', '254', str_replace(' ', '', $this->phone));
@@ -55,3 +65,4 @@ trait HandlesStk
         DB::table('mpesa_requests')->where('id', $row->id)->update(['sale_id' => $sale->id]);
     }
 }
+
