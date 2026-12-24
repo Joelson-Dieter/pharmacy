@@ -43,12 +43,30 @@ class Dashboard extends Component
             $cards = ["My sales $label" => Sale::where('user_id', auth()->id())->whereBetween('created_at', Figures::range($from, $today))->sum('total')];
         }
 
+        $notes = ["My sales $label" => 'Total of the sales you served, less your refunds'];
+        if (isset($t)) {
+            $n = fn ($x) => number_format($x, 2);
+            $adjust = $t['Stock losses / gains'];
+            $spent = Figures::expensesByCategory($from, $today)->map(fn ($x, $name) => "$name {$n($x)}")->join(' + ');
+            $notes = [
+                "Sales $label" => "Cash {$n($t['Cash sales'])} + M-Pesa {$n($t['M-Pesa sales'])} + credit {$n($t['Credit sales'])}",
+                "Cash received $label" => "Cash sales {$n($t['Cash sales'])} + debt repayments {$n($cards["Cash received $label"] - $t['Cash sales'])}",
+                "M-Pesa received $label" => "M-Pesa sales {$n($t['M-Pesa sales'])} + debt repayments {$n($cards["M-Pesa received $label"] - $t['M-Pesa sales'])}",
+                "Expenses $label" => $spent ?: 'No expenses in this period',
+                "Gross profit $label" => "Sales {$n($t['Sales'])} minus cost of goods sold {$n($t['Cost of goods sold'])}",
+                "Net profit / loss $label" => "Gross profit {$n($t['Gross profit'])} minus expenses {$n($t['Expenses'])}".($adjust ? ($adjust < 0 ? ' minus stock losses ' : ' plus stock gains ').$n(abs($adjust)) : ''),
+                'Customers owe (now)' => 'All credit sales not yet paid',
+                'We owe suppliers (now)' => 'Invoice totals minus payments and returns',
+            ];
+        }
+
         $low = Product::withSum(['batches as usable' => fn ($q) => $q->usable()], 'remaining')->orderBy('name')->get()
             ->filter(fn ($p) => (int) $p->usable <= $p->reorder_level);
         $expiring = Batch::with('product')->where('remaining', '>', 0)
             ->where('expires_on', '<=', now('Africa/Nairobi')->addDays(90)->toDateString())->orderBy('expires_on')->get();
 
-        return view('livewire.dashboard', compact('cards', 'low', 'expiring'));
+        return view('livewire.dashboard', compact('cards', 'notes', 'low', 'expiring'));
     }
 }
+
 

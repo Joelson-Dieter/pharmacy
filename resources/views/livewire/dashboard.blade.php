@@ -11,6 +11,7 @@
             <div class="rounded-xl border-l-4 border-brand bg-white p-4 shadow-sm">
                 <p class="text-sm text-slate-500">{{ $label }}</p>
                 <p class="text-xl font-semibold text-brand">KES {{ number_format($value, 2) }}</p>
+                <p class="mt-1 text-xs text-sky-700">{{ $notes[$label] ?? '' }}</p>
             </div>
         @endforeach
     </div>
@@ -25,5 +26,6 @@
         </div>
     </div>
 </div>
+
 
 
