@@ -28,6 +28,13 @@
 
         <form wire:submit="checkout" class="space-y-3 rounded-xl bg-white p-4 shadow-sm">
             <h2 class="font-semibold text-brand">Cart</h2>
+            @php $stockCheck = \App\Services\StockCheck::cart($cart); @endphp
+            @foreach ($stockCheck['short'] as $message)
+                <p class="rounded-lg bg-red-100 p-3 text-sm font-semibold text-red-700">{{ $message }}</p>
+            @endforeach
+            @foreach ($stockCheck['low'] as $message)
+                <p class="rounded-lg bg-amber-100 p-2 text-sm text-amber-800">{{ $message }}</p>
+            @endforeach
             @include('partials.rx')
             @forelse ($lines as $p)
                 <div wire:key="c-{{ $p->id }}" class="flex items-center gap-2 text-sm">
@@ -71,7 +78,7 @@
                 <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="rx_seen"> Prescription seen</label>
             @endif
 
-            <button type="submit" wire:loading.attr="disabled" @disabled(! $cart) class="w-full rounded-lg bg-brand py-3 font-semibold text-white disabled:opacity-50">Complete sale</button>
+            <button type="submit" wire:loading.attr="disabled" @disabled(! $cart || $stockCheck['short']) class="w-full rounded-lg bg-brand py-3 font-semibold text-white disabled:opacity-50">Complete sale</button>
         </form>
     </div>
 
@@ -82,6 +89,7 @@
         @endforeach
     </div>
 </div>
+
 
 
 
