@@ -31,6 +31,9 @@ class Dashboard extends Component
             $t = Figures::summary($from, $today);
             $cards = [
                 "Sales $label" => $t['Sales'],
+                "Cash received $label" => $t['Cash sales'] + DB::table('repayments')->where('method', 'cash')->whereBetween('created_at', Figures::range($from, $today))->sum('amount'),
+                "M-Pesa received $label" => $t['M-Pesa sales'] + DB::table('repayments')->where('method', 'mpesa')->whereBetween('created_at', Figures::range($from, $today))->sum('amount'),
+                "Expenses $label" => $t['Expenses'],
                 "Gross profit $label" => $t['Gross profit'],
                 "Net profit / loss $label" => $t['Net profit (estimate)'],
                 'Customers owe (now)' => DB::table('sales')->sum(DB::raw('credit - credit_paid')),
@@ -48,3 +51,4 @@ class Dashboard extends Component
         return view('livewire.dashboard', compact('cards', 'low', 'expiring'));
     }
 }
+
