@@ -3,7 +3,7 @@
 
     @if ($lastSaleId)
         <p class="rounded-lg bg-green-100 p-3 text-green-800">
-            Sale complete. <a href="{{ route('receipt', $lastSaleId) }}" target="_blank" class="font-semibold underline">Print receipt</a>
+            Sale complete. @include('partials.payer', ['saleId' => $lastSaleId]) <a href="{{ route('receipt', $lastSaleId) }}" target="_blank" class="font-semibold underline">Print receipt</a>
         </p>
     @endif
     @foreach ($errors->all() as $error) <p class="text-sm text-red-600">{{ $error }}</p> @endforeach
@@ -89,6 +89,7 @@
         @endforeach
     </div>
 </div>
+
 
 
 

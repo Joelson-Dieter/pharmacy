@@ -47,7 +47,7 @@ trait HandlesStk
         } catch (\Throwable $e) {
             return $this->stk_message = $e->getMessage();
         }
-        if ($row->receipt) $this->mpesa_code = $row->receipt;
+        if ($row->status === 'paid' && $row->receipt) $this->mpesa_code = $row->receipt;
         if ($row->status === 'paid' && $row->receipt) { $this->stk_message = 'PAID KES '.$row->amount; return $this->checkout(); }
         $this->stk_message = match ($row->status) {
             'paid' => 'PAID KES '.$row->amount.($row->receipt ? '' : '. Type the code from the M-Pesa message.'),
@@ -66,5 +66,6 @@ trait HandlesStk
         DB::table('mpesa_requests')->where('id', $row->id)->update(['sale_id' => $sale->id]);
     }
 }
+
 
 

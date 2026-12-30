@@ -31,11 +31,12 @@
         @if ($sale->mpesa > 0) <tr><td>M-Pesa {{ $sale->mpesa_code }}</td><td>{{ number_format($sale->mpesa, 2) }}</td></tr> @endif
         @if ($sale->credit > 0) <tr><td>On credit</td><td>{{ number_format($sale->credit, 2) }}</td></tr> @endif <tr><td>Change</td><td>{{ number_format($sale->change_given, 2) }}</td></tr>
     </table>
-    @include('partials.vat')
+    @include('partials.payer', ['saleId' => $sale->id]) @include('partials.vat')
     <p class="c">{{ \Illuminate\Support\Facades\DB::table('pharmacy_details')->value('receipt_footer') }}</p>
     <button onclick="window.print()">Print</button>
 </body>
 </html>
+
 
 
 
