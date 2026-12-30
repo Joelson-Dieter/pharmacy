@@ -42,7 +42,7 @@ class Statements extends Component
 
     public function reconcile()
     {
-        $this->validate(['account' => 'required|in:1010,1020', 'statement' => 'required|numeric', 'to' => 'required|date']);
+        $this->validate(['account' => 'required|exists:accounts,code', 'statement' => 'required|numeric', 'to' => 'required|date']);
         $lines = $this->bankLines(); $done = $this->done();
         if ($this->difference($lines, $done) != 0) return $this->addError('statement', 'The difference must be zero.');
         foreach ($lines as $l) {
@@ -65,12 +65,12 @@ class Statements extends Component
 
     public function render()
     {
-        $accounts = DB::table('accounts')->orderBy('code')->get();
+        \App\Services\Ledger::syncAccounts(); $accounts = DB::table('accounts')->orderBy('code')->get();
         $all = Ledger::lines()->filter(fn ($l) => $l[0] <= $this->to);
         $period = $all->filter(fn ($l) => $l[0] >= $this->from);
         $sum = fn ($lines) => $lines->groupBy(1)->map(fn ($g) => round($g->sum(2), 2));
         $types = $accounts->pluck('type', 'code');
-        $cash = $all->filter(fn ($l) => in_array($l[1], ['1000', '1010', '1020']));
+        $cash = $all->filter(fn ($l) => in_array(substr($l[1], 0, 4), ['1000', '1010', '1020']));
         $label = function ($memo) {
             foreach (['Sale' => 'Sales and refunds', 'Customer payment' => 'Customer repayments', 'Supplier payment' => 'Paid to suppliers', 'Expense payment' => 'Expenses paid', 'Shift' => 'Cash short or over', 'Journal' => 'Journals'] as $start => $name) {
                 if (str_starts_with($memo, $start)) return $name;
@@ -91,3 +91,4 @@ class Statements extends Component
         ]);
     }
 }
+

@@ -45,7 +45,7 @@
             <p class="{{ $row }} font-bold"><span>Closing balance</span><span>{{ $n($opening + $flows->sum()) }}</span></p>
         @elseif ($tab === 'reconcile')
             <div class="flex flex-wrap gap-2">
-                <select wire:model.live="account" class="{{ $box }}"><option value="1010">Bank</option><option value="1020">M-Pesa</option></select>
+                <select wire:model.live="account" class="{{ $box }}"><option value="1010">Bank</option><option value="1020">M-Pesa</option>@foreach ($accounts as $a) @if (str_starts_with($a->code, '1010.')) <option value="{{ $a->code }}">{{ $a->name }}</option> @endif @endforeach</select>
                 <input type="number" step="0.01" wire:model.live.debounce.500ms="statement" placeholder="Statement closing balance" class="{{ $box }}">
             </div>
             <p class="py-2">Tick what appears on the statement. Difference: <b>{{ $n($difference) }}</b></p>
@@ -64,3 +64,4 @@
         @endif
     </div>
 </div>
+

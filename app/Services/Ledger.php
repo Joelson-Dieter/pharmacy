@@ -8,9 +8,17 @@ use Illuminate\Support\Facades\DB;
 class Ledger
 {
     // Each line is [date, account, amount, memo]. Positive = debit, negative = credit.
+    public static function syncAccounts()
+    {
+        foreach (DB::table('money_accounts')->get() as $a) {
+            if ($a->name === 'Bank' || preg_match('/pesa|till/i', $a->name)) continue;
+            DB::table('accounts')->updateOrInsert(['code' => '1010.'.str_pad($a->id, 3, '0', STR_PAD_LEFT)], ['name' => $a->name, 'type' => 'asset']);
+        }
+    }
+
     public static function lines()
     {
-        $out = [];
+        self::syncAccounts(); $out = [];
         $day = fn ($t) => Carbon::parse($t, 'UTC')->timezone('Africa/Nairobi')->toDateString();
         $post = function ($date, $debit, $credit, $amount, $memo) use (&$out) {
             $amount = round($amount, 2);
@@ -43,7 +51,7 @@ class Ledger
         foreach (DB::table('shifts')->whereNotNull('closed_at')->get() as $s) $post($day($s->closed_at), '1000', '6990', $s->counted - $s->expected, "Shift #{$s->id} count");
         foreach (DB::table('deposits as d')->join('money_sources as s', 's.id', '=', 'd.source_id')->join('money_accounts as a', 'a.id', '=', 'd.account_id')
             ->whereNull('d.reversed_at')->get(['d.*', 's.name as source', 'a.name as account']) as $d) {
-            $to = preg_match('/pesa|till/i', $d->account) ? '1020' : '1010';
+            $to = preg_match('/pesa|till/i', $d->account) ? '1020' : ($d->account === 'Bank' ? '1010' : '1010.'.str_pad($d->account_id, 3, '0', STR_PAD_LEFT));
             $from = $d->is_pharmacy ? ($d->from_drawer ? '1000' : '1900') : (['Owner' => '3000', 'Loan' => '2300'][$d->source] ?? '2400');
             $post($d->deposited_on, $to, $from, $d->amount, "Deposit: {$d->source}");
         }
@@ -53,3 +61,4 @@ class Ledger
         return collect($out)->sortBy(0)->values();
     }
 }
+
