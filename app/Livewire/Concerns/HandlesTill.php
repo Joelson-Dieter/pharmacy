@@ -11,6 +11,7 @@ trait HandlesTill
         if (! $p) return;
         $this->mpesa_code = $p->trans_id;
         if ($this->method === 'split') $this->mpesa_amount = $p->amount;
+        $this->checkout();
     }
 
     private function claimTill($sale, $cents)
@@ -23,3 +24,4 @@ trait HandlesTill
         DB::table('till_payments')->where('id', $p->id)->update(['sale_id' => $sale->id]);
     }
 }
+
