@@ -15,7 +15,7 @@ use Livewire\Component;
 #[Layout('components.layouts.app')]
 class Sales extends Component
 {
-    use \App\Livewire\Concerns\HandlesStk;
+    use \App\Livewire\Concerns\HandlesStk; use \App\Livewire\Concerns\HandlesPrice;
     use \App\Livewire\Concerns\HandlesRx;
 
     public $search = '', $cart = [], $lastSaleId = null;
@@ -49,7 +49,7 @@ class Sales extends Component
 
     public function remove($id)
     {
-        unset($this->cart[$id]);
+        unset($this->cart[$id], $this->prices[$id]);
     }
 
     private function applyCredit($sale, $cents)
@@ -111,7 +111,7 @@ class Sales extends Component
 
                     SaleItem::create([
                         'sale_id' => $sale->id, 'product_id' => $id, 'batch_id' => $batch->id,
-                        'quantity' => $take, 'unit_price' => $product->selling_price, 'unit_cost' => $batch->unit_cost,
+                        'quantity' => $take, 'unit_price' => $this->priceFor($product), 'unit_cost' => $batch->unit_cost,
                     ]);
                     StockMovement::create([
                         'batch_id' => $batch->id, 'user_id' => auth()->id(), 'type' => 'sale',
@@ -119,7 +119,7 @@ class Sales extends Component
                     ]);
                 }
 
-                $total += (int) round($product->selling_price * 100) * (int) $quantity;
+                $total += (int) round($this->priceFor($product) * 100) * (int) $quantity;
             }
 
             $mpesa = match ($this->method) {
@@ -143,7 +143,7 @@ class Sales extends Component
                 'change_given' => ($given - $cash) / 100,
             ]);
 
-            $this->recordRx($sale); $this->claimStk($sale, $mpesa); return $sale;
+            $this->checkPrices($sale); $this->recordRx($sale); $this->claimStk($sale, $mpesa); return $sale;
         }, 3);
 
         $this->reset();
@@ -161,13 +161,14 @@ class Sales extends Component
             ->orderBy('name')->limit(8)->get();
 
         $lines = Product::with('medicine')->whereIn('id', array_keys($this->cart))->get();
-        $total = $lines->sum(fn ($p) => $p->selling_price * max(0, (int) $this->cart[$p->id]));
+        $total = $lines->sum(fn ($p) => $this->priceFor($p) * max(0, (int) $this->cart[$p->id]));
         $needsRx = $lines->contains(fn ($p) => $p->medicine?->prescription_only);
         $recent = Sale::latest('id')->limit(5)->get();
 
         return view('livewire.sales', compact('results', 'lines', 'total', 'needsRx', 'recent'));
     }
 }
+
 
 
 

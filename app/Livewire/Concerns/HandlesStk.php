@@ -23,7 +23,7 @@ trait HandlesStk
     {
         $phone = preg_replace('/^(\+?254|0)/', '254', str_replace(' ', '', $this->phone));
         $amount = $this->method === 'split' ? (float) $this->mpesa_amount
-            : Product::whereIn('id', array_keys($this->cart))->get()->sum(fn ($p) => $p->selling_price * (int) $this->cart[$p->id]);
+            : Product::whereIn('id', array_keys($this->cart))->get()->sum(fn ($p) => $this->priceFor($p) * (int) $this->cart[$p->id]);
 
         if (! preg_match('/^254[17]\d{8}$/', $phone)) return $this->stk_message = 'Enter a valid phone number.';
         if ($amount < 1 || round($amount) != round($amount, 2)) return $this->stk_message = 'M-Pesa needs a whole shilling amount.';
@@ -66,6 +66,7 @@ trait HandlesStk
         DB::table('mpesa_requests')->where('id', $row->id)->update(['sale_id' => $sale->id]);
     }
 }
+
 
 
 

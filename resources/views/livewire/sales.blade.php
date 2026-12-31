@@ -40,7 +40,8 @@
                 <div wire:key="c-{{ $p->id }}" class="flex items-center gap-2 text-sm">
                     <span class="flex-1">{{ $p->name }}</span>
                     <input type="number" min="1" wire:model.live.debounce.300ms="cart.{{ $p->id }}" class="w-20 rounded-lg border border-slate-300 px-2 py-1">
-                    <span class="w-24 text-right">{{ number_format($p->selling_price * max(0, (int) $cart[$p->id]), 2) }}</span>
+                    <input type="number" step="0.01" min="0" wire:model.live.debounce.500ms="prices.{{ $p->id }}" placeholder="{{ $p->selling_price }}" title="Price per unit" class="w-24 rounded-lg border border-slate-300 px-2 py-1">
+                    <span class="w-24 text-right">{{ number_format($this->priceFor($p) * max(0, (int) $cart[$p->id]), 2) }}</span>
                     <button type="button" wire:click="remove({{ $p->id }})" class="text-red-600">Remove</button>
                 </div>
             @empty
@@ -89,6 +90,7 @@
         @endforeach
     </div>
 </div>
+
 
 
 
