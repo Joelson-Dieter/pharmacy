@@ -75,7 +75,7 @@
                 @foreach ($errors->all() as $error) <p class="text-sm text-red-600">{{ $error }}</p> @endforeach
                 <select wire:model="type" class="w-full rounded-lg border border-slate-300 px-3 py-2">
                     @foreach (\App\Models\StockMovement::TYPES as $key => $label)
-                        @continue(in_array($key, ['received', 'count', 'sale', 'returned', 'sale_return']))
+                        @continue(in_array($key, ['received', 'count', 'sale', 'returned', 'sale_return', 'receipt_fix']))
                         <option value="{{ $key }}">{{ $label }}</option>
                     @endforeach
                 </select>
@@ -89,6 +89,7 @@
         </div>
     @endif
 </div>
+
 
 
 

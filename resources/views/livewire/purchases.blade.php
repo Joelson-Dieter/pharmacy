@@ -25,7 +25,7 @@
                         <td class="p-3 {{ $batch->expires_on?->isPast() ? 'text-red-600' : ($batch->expires_on?->lte(now()->addDays(90)) ? 'text-amber-600' : '') }}">{{ $batch->expires_on?->format('d M Y') ?? '-' }}</td>
                         <td class="p-3">{{ $batch->quantity }}</td>
                         <td class="p-3">{{ $batch->remaining }}</td>
-                        <td class="p-3">{{ number_format($batch->unit_cost, 2) }}</td>
+                        <td class="p-3">{{ number_format($batch->unit_cost, 2) }} @can('settings') <button type="button" wire:click="openFix({{ $batch->id }})" class="ml-3 text-brand underline">Correct</button> @endcan</td>
                     </tr>
                 @empty
                     <tr><td colspan="8" class="p-3">No stock received yet.</td></tr>
@@ -33,7 +33,7 @@
             </tbody>
         </table>
     </div>
-    {{ $batches->links() }}
+    @include('partials.correct') {{ $batches->links() }}
 
     @if ($showForm)
         <div class="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4">
@@ -89,3 +89,4 @@
         </div>
     @endif
 </div>
+

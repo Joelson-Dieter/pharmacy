@@ -15,7 +15,7 @@ use Livewire\WithPagination;
 #[Layout('components.layouts.app')]
 class Purchases extends Component
 {
-    use WithPagination;
+    use WithPagination; use \App\Livewire\Concerns\HandlesCorrection;
 
     public $showForm = false, $message = '';
     public $supplier_id = '', $invoice_no = '', $received_on = '';
@@ -125,6 +125,7 @@ class Purchases extends Component
         ]);
     }
 }
+
 
 
 
