@@ -27,7 +27,7 @@ Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCen
             ['register', 'ControlledRegister', 'dispensing'], ['inventory', 'Medicines', 'inventory'], ['products', 'Products', 'inventory'],
             ['stock', 'Stock', 'inventory'], ['movements', 'Movements', 'inventory'], ['stock-count', 'StockCount', 'inventory'],
             ['purchases', 'Purchases', 'purchases'], ['orders', 'PurchaseOrders', 'purchases'], ['invoices', 'SupplierInvoices', 'purchases'],
-            ['suppliers', 'Suppliers', 'purchases'], ['customers', 'Customers', 'customers'], ['banking', 'Banking', 'banking'], ['account-totals', 'AccountTotals', 'banking'],
+            ['suppliers', 'Suppliers', 'purchases'], ['customers', 'Customers', 'customers'], ['banking', 'Banking', 'banking'], ['mpesa-shop', 'MpesaShop', 'banking'], ['account-totals', 'AccountTotals', 'banking'],
             ['expenses', 'Expenses', 'reports'], ['vat', 'Vat', 'reports'], ['reports', 'Reports', 'reports'],
             ['accounting', 'Accounting', 'reports'], ['statements', 'Statements', 'reports'], ['audit', 'AuditTrail', 'settings'], ['settings', 'Settings', 'settings'], ['account', 'Account', null],
         ] as [$name, $component, $can]) {
@@ -64,6 +64,7 @@ Route::middleware(['web', InitializeTenancyByDomain::class, PreventAccessFromCen
         });
     });
 });
+
 
 
 

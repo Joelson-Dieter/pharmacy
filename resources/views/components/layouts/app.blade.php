@@ -15,7 +15,7 @@
         ['Controlled drugs','lock-closed','dispensing','register'], ['Inventory','archive-box','inventory','inventory'], ['Products','tag','inventory','products'],
         ['Stock','clipboard-document-list','inventory','stock'], ['Movements','arrows-right-left','inventory','movements'], ['Stock count','scale','inventory','stock-count'],
         ['Purchases','truck','purchases','purchases'], ['Purchase orders','document-text','purchases','orders'], ['Supplier invoices','receipt-percent','purchases','invoices'],
-        ['Suppliers','building-storefront','purchases','suppliers'], ['Customers','users','customers','customers'], ['Cash & Banking','banknotes','banking','banking'], ['Account totals','building-library','banking','account-totals'],
+        ['Suppliers','building-storefront','purchases','suppliers'], ['Customers','users','customers','customers'], ['Cash & Banking','banknotes','banking','banking'], ['M-Pesa shop','device-phone-mobile','banking','mpesa-shop'], ['Account totals','building-library','banking','account-totals'],
         ['Expenses','credit-card','reports','expenses'], ['VAT','calculator','reports','vat'], ['Reports','chart-bar','reports','reports'],
         ['Accounting','book-open','reports','accounting'], ['Statements','document-chart-bar','reports','statements'], ['Audit log','shield-check','settings','audit'], ['Settings','cog-6-tooth','settings','settings'],
     ], fn ($m) => \Illuminate\Support\Facades\Route::has($m[3]));
@@ -72,6 +72,7 @@
 @livewireScripts
 </body>
 </html>
+
 
 
 
