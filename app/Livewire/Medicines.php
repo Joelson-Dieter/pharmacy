@@ -64,6 +64,16 @@ class Medicines extends Component
         $this->cancel();
     }
 
+    public $new_category = '';
+
+    public function addCategory()
+    {
+        $this->new_category = trim($this->new_category);
+        $this->validate(['new_category' => 'required|max:150']);
+        $this->category_id = Category::firstOrCreate(['name' => $this->new_category])->id;
+        $this->new_category = '';
+    }
+
     public function cancel()
     {
         $this->reset('showForm', 'editingId', 'category_id', 'generic_name', 'dosage_form', 'strength', 'prescription_only');
@@ -81,4 +91,5 @@ class Medicines extends Component
         ]);
     }
 }
+
 

@@ -56,6 +56,10 @@
                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                     @endforeach
                 </select>
+                <div class="flex gap-2">
+                    <input wire:model="new_category" wire:keydown.enter.prevent="addCategory" placeholder="New category (if not listed)" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2">
+                    <button type="button" wire:click="addCategory" class="rounded-lg border border-brand px-3 text-brand">Add category</button>
+                </div>
                 <input wire:model="generic_name" placeholder="Generic name" class="w-full rounded-lg border border-slate-300 px-3 py-2">
                 <input wire:model="dosage_form" placeholder="Dosage form" class="w-full rounded-lg border border-slate-300 px-3 py-2">
                 <input wire:model="strength" placeholder="Strength" class="w-full rounded-lg border border-slate-300 px-3 py-2">
@@ -69,3 +73,4 @@
         </div>
     @endif
 </div>
+
