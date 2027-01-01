@@ -78,9 +78,10 @@ class Products extends Component
                 ->where(fn ($q) => $q->where('name', 'like', "%{$this->search}%")
                     ->orWhere('barcode', $this->search))
                 ->orderBy('name')
-                ->paginate(10),
+                ->paginate(35),
         ]);
     }
 }
+
 
 

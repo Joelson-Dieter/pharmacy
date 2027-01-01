@@ -87,9 +87,10 @@ class Medicines extends Component
             'medicines' => Medicine::with('category')
                 ->where('generic_name', 'like', "%{$this->search}%")
                 ->orderBy('generic_name')
-                ->paginate(10),
+                ->paginate(35),
         ]);
     }
 }
+
 
 
