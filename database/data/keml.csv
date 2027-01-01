@@ -65,3 +65,104 @@ Dermatologicals,Hydrocortisone,Cream,1%,yes
 Dermatologicals,Betamethasone,Cream,0.1%,yes
 Eye and ear,Chloramphenicol,Eye drops,0.5%,yes
 Eye and ear,Ciprofloxacin,Eye drops,0.3%,yes
+Analgesics,Paracetamol + Caffeine,Tablet,500 mg + 65 mg,no
+Analgesics,Aspirin + Paracetamol + Caffeine,Tablet,,no
+Analgesics,Mefenamic acid,Tablet,500 mg,no
+Analgesics,Meloxicam,Tablet,15 mg,yes
+Analgesics,Celecoxib,Tablet,200 mg,yes
+Analgesics,Etoricoxib,Tablet,90 mg,yes
+Analgesics,Naproxen,Tablet,500 mg,yes
+Analgesics,Aceclofenac,Tablet,100 mg,yes
+Analgesics,Diclofenac,Gel,1%,no
+Analgesics,Methyl salicylate compound,Gel,,no
+Analgesics,Paracetamol,Suppository,125 mg,no
+Anti-infectives,Amoxicillin,Suspension,125 mg/5 ml,yes
+Anti-infectives,Amoxicillin + Clavulanic acid,Suspension,228 mg/5 ml,yes
+Anti-infectives,Azithromycin,Suspension,200 mg/5 ml,yes
+Anti-infectives,Cefalexin,Suspension,125 mg/5 ml,yes
+Anti-infectives,Metronidazole,Suspension,200 mg/5 ml,yes
+Anti-infectives,Cotrimoxazole,Suspension,240 mg/5 ml,yes
+Anti-infectives,Erythromycin,Suspension,125 mg/5 ml,yes
+Anti-infectives,Ampiclox,Capsule,500 mg,yes
+Anti-infectives,Cefalexin,Capsule,500 mg,yes
+Anti-infectives,Levofloxacin,Tablet,500 mg,yes
+Anti-infectives,Cefixime,Tablet,400 mg,yes
+Anti-infectives,Tinidazole,Tablet,500 mg,yes
+Anti-infectives,Acyclovir,Tablet,400 mg,yes
+Anti-infectives,Griseofulvin,Tablet,500 mg,yes
+Antiparasitics,Albendazole,Suspension,200 mg/5 ml,no
+Antiparasitics,Mebendazole,Suspension,100 mg/5 ml,no
+Antiparasitics,Praziquantel,Tablet,600 mg,yes
+Antimalarials,Dihydroartemisinin + Piperaquine,Tablet,40 mg + 320 mg,yes
+Antimalarials,Sulfadoxine + Pyrimethamine,Tablet,500 mg + 25 mg,yes
+Antimalarials,Artesunate,Injection,60 mg,yes
+Respiratory,Cough expectorant,Syrup,,no
+Respiratory,Cough linctus (dry cough),Syrup,,no
+Respiratory,Ambroxol,Syrup,30 mg/5 ml,no
+Respiratory,Paediatric cold syrup,Syrup,,no
+Respiratory,Cold and flu combination,Tablet,,no
+Respiratory,Throat lozenges,Lozenge,,no
+Respiratory,Sodium chloride,Nasal drops,0.9%,no
+Respiratory,Xylometazoline,Nasal drops,0.1%,no
+Respiratory,Salbutamol,Nebuliser solution,5 mg/ml,yes
+Respiratory,Ipratropium,Nebuliser solution,250 mcg/ml,yes
+Gastrointestinal,Antacid (aluminium + magnesium),Suspension,,no
+Gastrointestinal,Alginate antacid,Suspension,,no
+Gastrointestinal,Lactulose,Syrup,3.35 g/5 ml,no
+Gastrointestinal,Gripe water,Syrup,,no
+Gastrointestinal,Simethicone,Syrup,40 mg/0.6 ml,no
+Gastrointestinal,Pantoprazole,Tablet,40 mg,yes
+Gastrointestinal,Domperidone,Tablet,10 mg,yes
+Gastrointestinal,Ondansetron,Tablet,4 mg,yes
+Gastrointestinal,Glycerin,Suppository,,no
+Gastrointestinal,Haemorrhoid preparation,Suppository,,no
+Antiallergics,Chlorphenamine,Syrup,2 mg/5 ml,no
+Antiallergics,Loratadine,Syrup,5 mg/5 ml,no
+Cardiovascular,Telmisartan,Tablet,40 mg,yes
+Cardiovascular,Valsartan,Tablet,80 mg,yes
+Cardiovascular,Carvedilol,Tablet,6.25 mg,yes
+Cardiovascular,Bisoprolol,Tablet,5 mg,yes
+Cardiovascular,Methyldopa,Tablet,250 mg,yes
+Cardiovascular,Rosuvastatin,Tablet,10 mg,yes
+Cardiovascular,Clopidogrel,Tablet,75 mg,yes
+Cardiovascular,Spironolactone,Tablet,25 mg,yes
+Antidiabetics,Glimepiride,Tablet,2 mg,yes
+Antidiabetics,Sitagliptin,Tablet,50 mg,yes
+Antidiabetics,Empagliflozin,Tablet,10 mg,yes
+Antidiabetics,Insulin soluble,Injection,100 IU/ml,yes
+Antidiabetics,Insulin isophane,Injection,100 IU/ml,yes
+Antidiabetics,Insulin premixed 30/70,Injection,100 IU/ml,yes
+Thyroid,Levothyroxine,Tablet,50 mcg,yes
+Thyroid,Carbimazole,Tablet,5 mg,yes
+Vitamins and supplements,Zinc,Tablet,20 mg,no
+Vitamins and supplements,Calcium + Vitamin D,Tablet,,no
+Vitamins and supplements,Magnesium,Tablet,,no
+Vitamins and supplements,Omega 3,Tablet,,no
+Vitamins and supplements,Multivitamin,Syrup,,no
+Vitamins and supplements,Iron,Syrup,,no
+Family planning,Levonorgestrel (emergency),Tablet,1.5 mg,no
+Family planning,Combined oral contraceptive,Tablet,,yes
+Family planning,Medroxyprogesterone,Injection,150 mg,yes
+Womens health,Clotrimazole,Pessary,500 mg,no
+Womens health,Norethisterone,Tablet,5 mg,yes
+Womens health,Clomifene,Tablet,50 mg,yes
+Mens health,Sildenafil,Tablet,50 mg,yes
+Mens health,Tamsulosin,Tablet,0.4 mg,yes
+Dermatologicals,Miconazole,Cream,2%,no
+Dermatologicals,Terbinafine,Cream,1%,no
+Dermatologicals,Zinc oxide,Cream,15%,no
+Dermatologicals,Calamine,Cream,,no
+Dermatologicals,Mupirocin,Cream,2%,yes
+Dermatologicals,Fusidic acid,Cream,2%,yes
+Dermatologicals,Benzyl benzoate,Lotion,25%,no
+Dermatologicals,Povidone iodine,Solution,10%,no
+Dermatologicals,Chlorhexidine,Solution,,no
+Dermatologicals,Hydrogen peroxide,Solution,6%,no
+Eye and ear,Gentamicin,Eye drops,0.3%,yes
+Eye and ear,Tobramycin,Eye drops,0.3%,yes
+Eye and ear,Timolol,Eye drops,0.5%,yes
+Eye and ear,Artificial tears,Eye drops,,no
+Eye and ear,Wax softener,Ear drops,,no
+Oral care,Miconazole oral,Gel,2%,no
+Oral care,Teething gel,Gel,,no
+Oral care,Chlorhexidine,Mouthwash,0.2%,no
