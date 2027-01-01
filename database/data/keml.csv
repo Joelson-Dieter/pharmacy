@@ -7,3 +7,61 @@ Antidiabetics,Metformin,Tablet,500 mg,yes
 Cardiovascular,Amlodipine,Tablet,5 mg,yes
 Respiratory,Salbutamol,Inhaler,100 mcg/dose,yes
 Gastrointestinal,Oral rehydration salts,Powder,,no
+Analgesics,Paracetamol,Tablet,1 g,no
+Analgesics,Diclofenac,Tablet,50 mg,no
+Analgesics,Aspirin,Tablet,300 mg,no
+Analgesics,Paracetamol,Syrup,120 mg/5 ml,no
+Analgesics,Ibuprofen,Syrup,100 mg/5 ml,no
+Anti-infectives,Amoxicillin,Capsule,250 mg,yes
+Anti-infectives,Amoxicillin,Capsule,500 mg,yes
+Anti-infectives,Doxycycline,Capsule,100 mg,yes
+Anti-infectives,Cloxacillin,Capsule,500 mg,yes
+Anti-infectives,Fluconazole,Capsule,150 mg,yes
+Anti-infectives,Amoxicillin + Clavulanic acid,Tablet,500 mg + 125 mg,yes
+Anti-infectives,Azithromycin,Tablet,500 mg,yes
+Anti-infectives,Ciprofloxacin,Tablet,500 mg,yes
+Anti-infectives,Metronidazole,Tablet,400 mg,yes
+Anti-infectives,Cefuroxime,Tablet,500 mg,yes
+Anti-infectives,Erythromycin,Tablet,500 mg,yes
+Anti-infectives,Nitrofurantoin,Tablet,100 mg,yes
+Anti-infectives,Cotrimoxazole,Tablet,400 mg + 80 mg,yes
+Anti-infectives,Ceftriaxone,Injection,1 g,yes
+Anti-infectives,Benzathine benzylpenicillin,Injection,2.4 MU,yes
+Anti-infectives,Gentamicin,Injection,80 mg/2 ml,yes
+Antiparasitics,Albendazole,Tablet,400 mg,no
+Antiparasitics,Mebendazole,Tablet,500 mg,no
+Cardiovascular,Amlodipine,Tablet,10 mg,yes
+Cardiovascular,Losartan,Tablet,50 mg,yes
+Cardiovascular,Enalapril,Tablet,5 mg,yes
+Cardiovascular,Hydrochlorothiazide,Tablet,25 mg,yes
+Cardiovascular,Atenolol,Tablet,50 mg,yes
+Cardiovascular,Nifedipine retard,Tablet,20 mg,yes
+Cardiovascular,Atorvastatin,Tablet,20 mg,yes
+Cardiovascular,Furosemide,Tablet,40 mg,yes
+Cardiovascular,Aspirin,Tablet,75 mg,yes
+Antidiabetics,Metformin,Tablet,850 mg,yes
+Antidiabetics,Glibenclamide,Tablet,5 mg,yes
+Antidiabetics,Gliclazide,Tablet,80 mg,yes
+Gastrointestinal,Loperamide,Tablet,2 mg,no
+Gastrointestinal,Bisacodyl,Tablet,5 mg,no
+Gastrointestinal,Hyoscine butylbromide,Tablet,10 mg,no
+Gastrointestinal,Magnesium trisilicate compound,Tablet,,no
+Gastrointestinal,Esomeprazole,Tablet,20 mg,yes
+Gastrointestinal,Metoclopramide,Tablet,10 mg,yes
+Antiallergics,Loratadine,Tablet,10 mg,no
+Antiallergics,Chlorphenamine,Tablet,4 mg,no
+Antiallergics,Cetirizine,Syrup,5 mg/5 ml,no
+Respiratory,Prednisolone,Tablet,5 mg,yes
+Respiratory,Montelukast,Tablet,10 mg,yes
+Respiratory,Beclometasone,Inhaler,100 mcg/dose,yes
+Vitamins and supplements,Folic acid,Tablet,5 mg,no
+Vitamins and supplements,Ferrous sulfate + Folic acid,Tablet,200 mg + 0.4 mg,no
+Vitamins and supplements,Vitamin C,Tablet,500 mg,no
+Vitamins and supplements,Vitamin B complex,Tablet,,no
+Vitamins and supplements,Multivitamin,Tablet,,no
+Dermatologicals,Clotrimazole,Cream,1%,no
+Dermatologicals,Silver sulfadiazine,Cream,1%,no
+Dermatologicals,Hydrocortisone,Cream,1%,yes
+Dermatologicals,Betamethasone,Cream,0.1%,yes
+Eye and ear,Chloramphenicol,Eye drops,0.5%,yes
+Eye and ear,Ciprofloxacin,Eye drops,0.3%,yes
