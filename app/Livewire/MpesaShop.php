@@ -13,6 +13,7 @@ class MpesaShop extends Component
 
     public $qty = [], $float_amount = '', $added = '', $removed = '', $note = '', $message = '';
 
+    protected $listeners = ['store-updated' => '$refresh'];
     public function boot() { abort_unless(auth()->user()?->can('banking'), 403); }
 
     private function cash() { return collect(self::UNITS)->sum(fn ($u) => $u * max(0, (int) ($this->qty[$u] ?? 0))); }
@@ -22,9 +23,10 @@ class MpesaShop extends Component
     {
         $total = $this->cash() + (float) $this->float_amount;
         $last = $this->last();
-        $expected = $last ? $last->total + (float) $this->added - (float) $this->removed : null;
+        $moved = $last ? (float) DB::table('store_entries')->whereNull('cancelled_at')->where('type', 'float')->where('created_at', '>', $last->created_at)->sum('amount') : 0;
+        $expected = $last ? $last->total + (float) $this->added - (float) $this->removed + $moved : null;
 
-        return ['cash' => $this->cash(), 'total' => $total, 'expected' => $expected, 'difference' => $expected === null ? 0 : round($total - $expected, 2)];
+        return ['moved' => $moved, 'cash' => $this->cash(), 'total' => $total, 'expected' => $expected, 'difference' => $expected === null ? 0 : round($total - $expected, 2)];
     }
 
     public function save()
@@ -36,7 +38,7 @@ class MpesaShop extends Component
             return $this->addError('note', 'Add a note explaining the difference, or the money added or taken out.');
         }
         DB::table('shop_counts')->insert(['user_id' => auth()->id(), 'denominations' => json_encode(array_filter($this->qty)),
-            'cash' => $f['cash'], 'float_amount' => (float) $this->float_amount, 'added' => (float) $this->added, 'removed' => (float) $this->removed,
+            'cash' => $f['cash'], 'float_amount' => (float) $this->float_amount, 'added' => (float) $this->added + $f['moved'], 'removed' => (float) $this->removed,
             'total' => $f['total'], 'difference' => $f['difference'], 'note' => $this->note ?: null, 'created_at' => now(), 'updated_at' => now()]);
         Audit::write('M-Pesa shop count', 'Total KES '.number_format($f['total'], 2).', difference '.number_format($f['difference'], 2));
         $this->reset('qty', 'float_amount', 'added', 'removed', 'note');
@@ -59,3 +61,4 @@ class MpesaShop extends Component
         ]);
     }
 }
+

@@ -5,6 +5,9 @@
     @foreach ($errors->all() as $e) <p class="text-sm text-red-600">{{ $e }}</p> @endforeach
     @php $box = 'w-full rounded-lg border border-slate-300 bg-white p-2'; @endphp
 
+    @can('settings') <livewire:store-balance /> @endcan
+    @if ($moved) <p class="text-sm text-sky-700">Moved from store since last count: KES {{ number_format($moved, 2) }} (already included)</p> @endif
+
     <form wire:submit="save" class="grid gap-4 md:grid-cols-2">
         <div class="space-y-1 rounded-xl bg-white p-4 text-sm">
             @foreach (\App\Livewire\MpesaShop::UNITS as $u)
@@ -47,3 +50,4 @@
         @can('settings') <button type="button" wire:click="cancelLast" wire:confirm="Cancel the latest count?" class="mt-2 text-sm text-red-600 underline">Cancel latest count</button> @endcan
     </div>
 </div>
+
