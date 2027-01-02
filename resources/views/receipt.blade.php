@@ -28,7 +28,7 @@
     <table>
         <tr><td><b>TOTAL</b></td><td><b>KES {{ number_format($sale->total, 2) }}</b></td></tr>
         @if ($sale->cash > 0) <tr><td>Cash</td><td>{{ number_format($sale->cash + $sale->change_given, 2) }}</td></tr> @endif
-        @if ($sale->mpesa > 0) <tr><td>M-Pesa {{ $sale->mpesa_code }}</td><td>{{ number_format($sale->mpesa, 2) }}</td></tr> @endif
+        @if ($sale->mpesa > 0) <tr><td>{{ $sale->is_pochi ? 'Pochi' : 'M-Pesa' }} {{ $sale->mpesa_code }}</td><td>{{ number_format($sale->mpesa, 2) }}</td></tr> @endif
         @if ($sale->credit > 0) <tr><td>On credit</td><td>{{ number_format($sale->credit, 2) }}</td></tr> @endif <tr><td>Change</td><td>{{ number_format($sale->change_given, 2) }}</td></tr>
     </table>
     @include('partials.payer', ['saleId' => $sale->id]) @include('partials.vat')
@@ -36,6 +36,7 @@
     <button onclick="window.print()">Print</button>
 </body>
 </html>
+
 
 
 

@@ -76,10 +76,10 @@ class Sales extends Component
         $this->validate([
             'cart' => 'required|array|min:1',
             'cart.*' => 'required|integer|min:1|max:10000',
-            'method' => 'required|in:cash,mpesa,split,credit',
+            'method' => 'required|in:cash,mpesa,split,credit,pochi',
             'tendered' => 'required_if:method,cash,split|nullable|numeric|min:0',
             'mpesa_amount' => 'required_if:method,split|nullable|numeric|min:1',
-            'mpesa_code' => 'exclude_unless:method,mpesa,split|required|alpha_num|size:10|unique:sales,mpesa_code',
+            'mpesa_code' => 'exclude_unless:method,mpesa,split,pochi|required|alpha_num|size:10|unique:sales,mpesa_code',
         ]);
 
         $sale = DB::transaction(function () {
@@ -123,7 +123,7 @@ class Sales extends Component
             }
 
             $mpesa = match ($this->method) {
-                'mpesa' => $total,
+                'mpesa', 'pochi' => $total,
                 'split' => (int) round($this->mpesa_amount * 100),
                 default => 0,
             };
@@ -143,7 +143,7 @@ class Sales extends Component
                 'change_given' => ($given - $cash) / 100,
             ]);
 
-            $this->checkPrices($sale); $this->recordRx($sale); $this->claimStk($sale, $mpesa); return $sale;
+            $this->checkPrices($sale); if ($this->method === 'pochi') $sale->forceFill(['is_pochi' => true])->save(); $this->recordRx($sale); $this->claimStk($sale, $mpesa); return $sale;
         }, 3);
 
         $this->reset();
@@ -168,6 +168,7 @@ class Sales extends Component
         return view('livewire.sales', compact('results', 'lines', 'total', 'needsRx', 'recent'));
     }
 }
+
 
 
 

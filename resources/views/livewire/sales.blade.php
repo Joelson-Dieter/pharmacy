@@ -53,7 +53,7 @@
             <select wire:model.live="method" class="w-full rounded-lg border border-slate-300 px-3 py-2">
                 <option value="cash">Cash</option>
                 <option value="mpesa">M-Pesa</option>
-                <option value="split">Cash + M-Pesa</option><option value="credit">Credit</option>
+                <option value="split">Cash + M-Pesa</option><option value="pochi">Pochi la Biashara</option><option value="credit">Credit</option>
             </select>
             @if ($method === 'credit')
                 <select wire:model="customer_id" class="w-full rounded-lg border border-slate-300 px-3 py-2">
@@ -64,8 +64,8 @@
             @if ($method === 'split')
                 <input type="number" step="0.01" wire:model.live.debounce.300ms="mpesa_amount" placeholder="M-Pesa amount" class="w-full rounded-lg border border-slate-300 px-3 py-2">
             @endif
-            @if (in_array($method, ['mpesa', 'split']))
-                @include('partials.stk')
+            @if (in_array($method, ['mpesa', 'split', 'pochi']))
+                @if ($method !== 'pochi') @include('partials.stk') @endif
                 <input wire:model="mpesa_code" maxlength="10" placeholder="M-Pesa code" class="w-full rounded-lg border border-slate-300 px-3 py-2">
             @endif
             @if (in_array($method, ['cash', 'split']))
@@ -90,6 +90,7 @@
         @endforeach
     </div>
 </div>
+
 
 
 
