@@ -60,6 +60,25 @@ class Dashboard extends Component
             ];
         }
 
+        if (isset($t)) {
+            $n = fn ($x) => number_format($x, 2);
+            $pochi = (float) Sale::where('is_pochi', true)->whereBetween('created_at', Figures::range($from, $today))->sum('mpesa');
+            $key = "M-Pesa received $label";
+            $repaid = $cards[$key] - $t['M-Pesa sales'];
+            $mpesa = $t['M-Pesa sales'] - $pochi;
+            $cards[$key] = $mpesa + $repaid;
+            $notes["Sales $label"] = "Cash {$n($t['Cash sales'])} + M-Pesa {$n($mpesa)} + Pochi {$n($pochi)} + Credit {$n($t['Credit sales'])}";
+            $notes[$key] = "M-Pesa sales {$n($mpesa)} + debt repayments {$n($repaid)}";
+            $notes["Pochi la Biashara $label"] = 'Sales paid through Pochi';
+
+            $ordered = [];
+            foreach ($cards as $name => $value) {
+                $ordered[$name] = $value;
+                if ($name === $key) $ordered["Pochi la Biashara $label"] = $pochi;
+            }
+            $cards = $ordered;
+        }
+
         $low = Product::withSum(['batches as usable' => fn ($q) => $q->usable()], 'remaining')->orderBy('name')->get()
             ->filter(fn ($p) => (int) $p->usable <= $p->reorder_level);
         $expiring = Batch::with('product')->where('remaining', '>', 0)
@@ -68,5 +87,6 @@ class Dashboard extends Component
         return view('livewire.dashboard', compact('cards', 'notes', 'low', 'expiring'));
     }
 }
+
 
 
